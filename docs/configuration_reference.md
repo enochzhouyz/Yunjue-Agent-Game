@@ -43,6 +43,24 @@ Optional profile name passed to the external `codex` CLI (used when running `cod
 
 If you are not using Codex-based workflows, you can leave this unset.
 
+### Codex “config profile \`default\` not found”
+
+The Codex CLI expects a config file at `~/.codex/config.toml`. If you see **Error: config profile \`default\` not found**, create that file and define a `default` profile.
+
+1. Create the directory: `mkdir -p ~/.codex`
+2. Create `~/.codex/config.toml` with at least:
+
+```toml
+[profiles.default]
+model = "gpt-5.2-codex"
+model_provider = "openai"
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+```
+
+- **ChatGPT account:** If you use Codex with a ChatGPT subscription, you must use a Codex-supported model such as `gpt-5.2-codex` or `gpt-5-codex`. Using `gpt-4.1` (or other non-Codex models) will result in: *The 'gpt-4.1' model is not supported when using Codex with a ChatGPT account.*
+- **API key only:** The built-in `openai` provider reads `OPENAI_API_KEY` from the environment. Ensure that variable is set (e.g. in `.env` and sourced, or exported) before running this project’s evolve/script commands.
+
 ### `PROXY_URL`
 
 Optional proxy URL. When this is set, **all network-related tools created by the tool developer** will route their requests through this proxy.

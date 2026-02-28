@@ -96,7 +96,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
 DATASET_SIZE="$(
-python - <<'PY' "$REPO_ROOT" "$DATASET"
+uv run python - <<'PY' "$REPO_ROOT" "$DATASET"
 import sys
 from pathlib import Path
 

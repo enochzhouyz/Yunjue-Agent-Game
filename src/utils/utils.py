@@ -81,6 +81,10 @@ async def call_codex_exec(prompt: str, output_file: str = None) -> tuple[str, bo
         if process.returncode != 0:
             error_msg = f"Codex exec failed with return code {process.returncode}"
             logger.error(error_msg)
+            if error_output:
+                logger.error("Codex exec stderr: %s", error_output)
+            if generated_code:
+                logger.error("Codex exec stdout (partial): %s", generated_code[:500])
             return "", False
 
         if not generated_code:
